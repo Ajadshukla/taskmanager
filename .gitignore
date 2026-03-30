@@ -1,0 +1,29 @@
+# OS and editor
+.DS_Store
+Thumbs.db
+.vs/
+
+# Root loose files
+*.user
+*.suo
+User Task Management-*.png
+
+# Frontend (Angular)
+frontend/task-manager-ui/node_modules/
+frontend/task-manager-ui/dist/
+frontend/task-manager-ui/.angular/cache/
+frontend/task-manager-ui/coverage/
+frontend/task-manager-ui/.sass-cache/
+frontend/task-manager-ui/npm-debug.log*
+frontend/task-manager-ui/yarn-error.log
+frontend/task-manager-ui/.history/
+
+# Backend (.NET)
+WebApplication1/**/bin/
+WebApplication1/**/obj/
+WebApplication1/**/.vs/
+
+# Local secrets/config
+WebApplication1/WebApplication1/appsettings.Local.json
+*.env
+*.env.*

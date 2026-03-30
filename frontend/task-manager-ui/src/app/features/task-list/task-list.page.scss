@@ -1,0 +1,124 @@
+.list-shell {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.panel {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0.3rem 0;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.metric {
+  p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  h3 {
+    margin: 0.25rem 0 0;
+    font-size: 1.5rem;
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.9rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.task-title {
+  font-weight: 700;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+}
+
+.chip.done {
+  background: color-mix(in oklab, var(--accent) 20%, white);
+  border-color: color-mix(in oklab, var(--accent) 45%, white);
+  color: #1f2f48;
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.state {
+  text-align: center;
+  color: var(--muted);
+}
+
+.alert {
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  border: 1px solid color-mix(in oklab, #d64545 45%, white);
+  background: color-mix(in oklab, #d64545 10%, white);
+  color: #651818;
+}
+
+@media (max-width: 900px) {
+  .panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .row-actions {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,44 @@
+<section class="form-shell">
+  <header class="glass panel">
+    <div>
+      <p class="eyebrow">Task Studio</p>
+      <h2>{{ isEditMode ? 'Edit Task' : 'Create a New Task' }}</h2>
+      <p class="subtitle">Design tasks clearly so execution stays fast.</p>
+    </div>
+    <a class="btn btn-ghost" routerLink="/">Back to List</a>
+  </header>
+
+  @if (errorMessage) {
+    <div class="alert">{{ errorMessage }}</div>
+  }
+
+  @if (loading) {
+    <div class="glass state">Loading task details...</div>
+  } @else {
+    <form class="glass form-card" [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        <span>Title *</span>
+        <input type="text" formControlName="title" placeholder="Enter title" />
+      </label>
+      @if (form.controls.title.invalid && (form.controls.title.dirty || form.controls.title.touched)) {
+        <p class="field-error">Title is required and must be less than 256 characters.</p>
+      }
+
+      <label>
+        <span>Description</span>
+        <textarea formControlName="description" rows="5" placeholder="Optional details"></textarea>
+      </label>
+
+      <label class="status-row">
+        <input type="checkbox" formControlName="isCompleted" />
+        <span>Mark as completed</span>
+      </label>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" [disabled]="submitting">
+          {{ submitting ? 'Saving...' : isEditMode ? 'Update Task' : 'Create Task' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

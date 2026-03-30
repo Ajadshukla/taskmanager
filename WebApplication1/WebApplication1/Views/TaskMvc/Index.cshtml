@@ -1,0 +1,226 @@
+@model IEnumerable<WebApplication1.DTOs.TaskDto>
+@{
+    ViewData["Title"] = "Task Dashboard";
+    var tasks = Model?.ToList() ?? new List<WebApplication1.DTOs.TaskDto>();
+    var total = tasks.Count;
+    var completed = tasks.Count(t => t.IsCompleted);
+    var pending = total - completed;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            font-family: Segoe UI, Arial, sans-serif;
+            margin: 0;
+            background: #f5f7fb;
+            color: #1e2430;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 32px auto;
+            padding: 0 16px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .api-link {
+            font-size: 14px;
+            text-decoration: none;
+            color: #0057b8;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .metric {
+            background: #fff;
+            border: 1px solid #dbe3f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .metric p {
+            margin: 0;
+            font-size: 12px;
+            color: #5a667c;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .metric strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 24px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border: 1px solid #dbe3f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #eef2f8;
+            vertical-align: top;
+        }
+
+        th {
+            font-size: 12px;
+            color: #5a667c;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: #f8faff;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 999px;
+        }
+
+        .status.done {
+            background: #dff5e6;
+            color: #117a32;
+        }
+
+        .status.pending {
+            background: #fff0d9;
+            color: #9b5c00;
+        }
+
+        .empty {
+            background: #fff;
+            border: 1px solid #dbe3f0;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #5a667c;
+        }
+
+        @@media (max-width: 768px) {
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            table,
+            thead,
+            tbody,
+            th,
+            td,
+            tr {
+                display: block;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tr {
+                border-bottom: 1px solid #eef2f8;
+            }
+
+            td {
+                border-bottom: none;
+                padding: 8px 12px;
+            }
+
+            td::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 11px;
+                color: #5a667c;
+                text-transform: uppercase;
+                margin-bottom: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Task Dashboard</h1>
+            <a class="api-link" href="/api/tasks" target="_blank">Open API JSON</a>
+        </div>
+
+        <section class="metrics">
+            <article class="metric">
+                <p>Total Tasks</p>
+                <strong>@total</strong>
+            </article>
+            <article class="metric">
+                <p>Completed</p>
+                <strong>@completed</strong>
+            </article>
+            <article class="metric">
+                <p>Pending</p>
+                <strong>@pending</strong>
+            </article>
+        </section>
+
+        @if (!tasks.Any())
+        {
+            <div class="empty">No tasks available.</div>
+        }
+        else
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Updated</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var task in tasks)
+                    {
+                        <tr>
+                            <td data-label="Title">@task.Title</td>
+                            <td data-label="Description">@(string.IsNullOrWhiteSpace(task.Description) ? "No description" : task.Description)</td>
+                            <td data-label="Status">
+                                <span class="status @(task.IsCompleted ? "done" : "pending")">
+                                    @(task.IsCompleted ? "Completed" : "Pending")
+                                </span>
+                            </td>
+                            <td data-label="Updated">@((task.UpdatedAt ?? task.CreatedAt)?.ToLocalTime().ToString("g"))</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</body>
+</html>

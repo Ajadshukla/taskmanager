@@ -1,0 +1,85 @@
+<section class="list-shell">
+  <header class="panel glass">
+    <div>
+      <p class="eyebrow">Task Control Center</p>
+      <h1>Plan. Track. Finish.</h1>
+      <p class="subtitle">Keep work visible and move every task from pending to done.</p>
+    </div>
+
+    <a class="btn btn-primary" routerLink="/tasks/new">+ New Task</a>
+  </header>
+
+  <section class="metrics">
+    <article class="metric glass">
+      <p>Total</p>
+      <h3>{{ tasks.length }}</h3>
+    </article>
+    <article class="metric glass">
+      <p>Completed</p>
+      <h3>{{ completedCount }}</h3>
+    </article>
+    <article class="metric glass">
+      <p>Pending</p>
+      <h3>{{ tasks.length - completedCount }}</h3>
+    </article>
+  </section>
+
+  @if (errorMessage) {
+    <div class="alert">{{ errorMessage }}</div>
+  }
+
+  @if (loading) {
+    <div class="state glass">Loading tasks...</div>
+  } @else if (!tasks.length) {
+    <div class="state glass">No tasks yet. Create your first task.</div>
+  } @else {
+    <section class="table-wrap glass">
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Updated</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (task of tasks; track task.id) {
+            <tr>
+              <td>
+                <span class="task-title">{{ task.title }}</span>
+              </td>
+              <td>
+                {{ task.description || 'No description' }}
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="chip"
+                  [class.done]="task.isCompleted"
+                  [disabled]="actionLoadingId === task.id"
+                  (click)="toggleStatus(task)"
+                >
+                  {{ task.isCompleted ? 'Completed' : 'Pending' }}
+                </button>
+              </td>
+              <td>{{ (task.updatedAt || task.createdAt) | date: 'medium' }}</td>
+              <td class="row-actions">
+                <a class="btn btn-ghost" [routerLink]="['/tasks', task.id, 'edit']">Edit</a>
+                <button
+                  type="button"
+                  class="btn btn-danger"
+                  [disabled]="actionLoadingId === task.id"
+                  (click)="deleteTask(task)"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  }
+</section>
